@@ -89,6 +89,21 @@ qpu-drift-collector/
     ├── qpu-collector.service   # systemd service unit (Type=oneshot)
     └── qpu-collector.timer     # systemd timer (hourly + jitter)
 ```
+## Prerequisites for reproduction
+
+Before you start, you need:
+- Python 3.10+ on PATH (Windows users: install from python.org, NOT
+  Microsoft Store, and check "Add Python to PATH" during install)
+- An IBM Quantum account at https://quantum.ibm.com (free signup)
+- An IBM Cloud API key from https://cloud.ibm.com/iam/apikeys
+  (44 characters; save when shown — IBM only displays it once)
+- Linux/macOS shell (Windows users: use WSL2 or PowerShell with
+  command adaptations noted inline)
+- For production deployment: a Linux host with systemd and sudo
+- For dead-man's switch: a healthchecks.io account (free, ~2 min)
+
+Realistic time to working production deployment: 4-6 hours including
+verification wait gates.
 
 ## Quickstart (local validation)
 
