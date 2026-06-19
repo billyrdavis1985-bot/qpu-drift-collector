@@ -1,0 +1,16 @@
+[Unit]
+Description=QPU calibration drift collector (single poll)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Adjust these for your deployment host (Pi / Observer):
+WorkingDirectory=/opt/qpu-drift-collector
+ExecStart=/usr/bin/python3 collector.py --config config.yaml
+# Token via environment file — chmod 600, root-owned, NEVER in repo:
+EnvironmentFile=-/etc/qpu-collector.env
+User=qpucollector
+Nice=10
+# Don't let a single hung poll wedge the timer
+TimeoutStartSec=300

@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "QPU Drift Collector"
+message: "If you use this software in research, please cite it as below."
+type: software
+authors:
+  - family-names: "Davis"
+    given-names: "Billy R."
+    name-suffix: "Jr."
+    affiliation: "Hudson Forge Technologies / IRMB Program"
+version: "1.0.0"
+date-released: "2026-06-18"
+license: MIT
+repository-code: "https://github.com/billyrdavis1985-bot/qpu-drift-collector"
+abstract: >-
+  Single-poll IBM Quantum calibration telemetry collector for long-term drift
+  analysis. Raw-first storage with append-only invariants, deduplication on
+  calibration timestamp, schema-shape hashing for API drift detection, and
+  dead-man's switch alerting via healthchecks.io-compatible endpoints. Ships
+  with a governance firewall (EXPLORATORY.md) requiring pre-registration
+  before any confirmatory analysis.
+keywords:
+  - quantum-computing
+  - ibm-quantum
+  - qiskit
+  - calibration
+  - telemetry
+  - drift-analysis
+  - research-infrastructure
+  - systemd
+  - preregistration

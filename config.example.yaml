@@ -1,0 +1,72 @@
+# QPU Drift Collector — example configuration.
+#
+# QUICKSTART:
+#   cp config.example.yaml config.yaml
+#   $EDITOR config.yaml
+#
+# config.yaml is gitignored — your real values stay local.
+
+# ----------------------------------------------------------------
+# Backends to poll.
+#
+# Verify backend names against your actual IBM Quantum account:
+#
+#   python -c "import os; from qiskit_ibm_runtime import QiskitRuntimeService; \
+#     print([b.name for b in QiskitRuntimeService( \
+#       channel='ibm_quantum_platform', \
+#       token=os.environ['IBM_QUANTUM_TOKEN']).backends()])"
+#
+# Open-plan accounts typically see a rotating subset of Heron-family
+# backends (e.g. ibm_fez, ibm_marrakesh, ibm_kingston as of 2026).
+# ----------------------------------------------------------------
+backends:
+  - ibm_fez
+  - ibm_marrakesh
+
+# ----------------------------------------------------------------
+# Storage paths.
+#
+# data_dir holds raw snapshots (data/raw/<backend>/<ts>.json),
+# the SQLite projection (data/telemetry.db), and run logs.
+#
+# On a Raspberry Pi, consider pointing data_dir at a USB SSD to
+# reduce SD/flash wear. The raw snapshots are the irreplaceable
+# asset — back them up weekly to an off-host location.
+# ----------------------------------------------------------------
+data_dir: data
+state_file: data/collector_state.json
+status_file: data/collector_status.json
+
+# ----------------------------------------------------------------
+# IBM authentication.
+#
+# As of 2026, new IBM Quantum accounts use channel 'ibm_quantum_platform'
+# and authenticate with an IBM Cloud API key (44 characters). The
+# legacy 'ibm_quantum' channel was deprecated mid-2025.
+#
+# The token is read from the IBM_QUANTUM_TOKEN environment variable —
+# NEVER put it in this file. In production, set it via a root-owned
+# /etc/qpu-collector.env file (chmod 600), loaded by systemd as
+# EnvironmentFile.
+#
+# Leave ibm_instance: null on the open plan. Paid plans with multiple
+# instances should set this explicitly.
+# ----------------------------------------------------------------
+ibm_channel: ibm_quantum_platform
+ibm_instance: null
+
+# ----------------------------------------------------------------
+# Dead-man's switch ping URL (strongly recommended).
+#
+# A passive collector that silently stops is worse than one that never
+# started — you accumulate data gaps without knowing. Mitigate by
+# creating a free check at https://healthchecks.io (period 1h, grace 2h)
+# and pasting its ping URL below.
+#
+# The collector POSTs to <ping_url> on success and <ping_url>/fail on
+# error, so silent failure becomes a loud email.
+#
+# This URL is a credential — treat it like a token. Never commit your
+# real ping_url to a public repo.
+# ----------------------------------------------------------------
+ping_url: null

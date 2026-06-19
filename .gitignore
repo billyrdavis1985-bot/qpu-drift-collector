@@ -1,0 +1,52 @@
+# ============================================================
+# Credentials — NEVER commit
+# ============================================================
+*.env
+qpu-collector.env
+.envrc
+
+# ============================================================
+# Local configuration with real values
+# (commit config.example.yaml instead; users copy it locally)
+# ============================================================
+config.yaml
+
+# ============================================================
+# Runtime / collected data
+# Instance-specific. Raw snapshots are the production asset and
+# should never live in source control.
+# ============================================================
+data/
+_test_data/
+*.db
+*.sqlite
+*.log
+
+# ============================================================
+# Python build artifacts
+# ============================================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# ============================================================
+# Editor and OS noise
+# ============================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
