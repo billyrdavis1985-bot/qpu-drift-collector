@@ -23,4 +23,4 @@ Examples of what counts as a "look":
 
 | Date | Scope | Reason |
 |------|-------|--------|
-| YYYY-MM-DD | Deployment setup verification (status.py only — no raw inspection) | Confirming collector is running |
+| 2026-06-21 | Deployment setup verification (status.py only — no raw inspection) | Confirming collector is running |
