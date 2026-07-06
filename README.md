@@ -7,7 +7,7 @@ https://github.com/user-attachments/assets/9e81906f-0162-4f6e-b3a4-da550cfa931d
 
 A single-poll IBM Quantum calibration telemetry collector built for
 multi-year observational research on hardware drift. Designed to run
-hourly via systemd timer on a Linux host, producing append-only raw
+hourly via systems timer on a Linux host, producing append-only raw
 snapshots of backend properties for later analysis.
 
 This is observational infrastructure, not an analysis layer. The
